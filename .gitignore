@@ -1,0 +1,23 @@
+# Downloaded datasets and caches
+baselines/data/
+.cache/
+
+# Trained model weights and generated predictions
+**/checkpoints/
+**/predictions/
+**/prepared/
+**/pool_predictions/
+
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local-only native annotation files
+native_data/
+
+# Editor and operating-system files
+.DS_Store
+.idea/
+.vscode/

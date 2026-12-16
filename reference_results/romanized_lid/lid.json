@@ -1,0 +1,112 @@
+{
+  "comparison_note": "English-only and Odia-only LID training are undefined; this run learns all language labels and reports Odia F1 separately.",
+  "created_at_utc": "2026-08-28T09:02:28.673036+00:00",
+  "environment": {
+    "fasttext": "unknown",
+    "python": "3.12.3",
+    "scikit_learn": "1.7.1"
+  },
+  "held_out_test": {
+    "classes": 20,
+    "file": "bhasha-abhijnaanam.zip",
+    "name": "ai4bharat/Bhasha-Abhijnaanam",
+    "revision": "c54a95d9b9d62c891a03bd5da60715df7176b097",
+    "rows": 55821
+  },
+  "hyperparameters": {
+    "bucket": 4490508,
+    "dim": 8,
+    "epoch": 84,
+    "loss": "hs",
+    "lr": 0.05,
+    "lrUpdateRate": 100,
+    "maxn": 6,
+    "minCount": 1,
+    "minn": 3,
+    "neg": 5,
+    "t": 0.0001,
+    "thread": 12,
+    "wordNgrams": 4,
+    "ws": 5
+  },
+  "leakage_check": {
+    "train_test_exact_text_matches": 16,
+    "train_validation_exact_text_matches": 61,
+    "validation_test_exact_text_matches": 4
+  },
+  "metrics": {
+    "accuracy": 0.7045377187796708,
+    "macro_f1": 0.6256510481239282,
+    "odia_f1": 0.678082191780822
+  },
+  "model": {
+    "implementation": "fastText supervised classifier",
+    "name": "ai4bharat/IndicLID-FTR",
+    "released_model_revision": "095728fe6963296961b48a2ede6d77950c8a0a3c",
+    "saved_model": "baselines/lid_finetuning/released/full/checkpoints/model.bin",
+    "training_recipe": "released"
+  },
+  "run_type": "released_hyperparameters_full_multilingual_retraining",
+  "sampling": {
+    "equal_rows_per_language": false,
+    "seed": 42
+  },
+  "status": "completed",
+  "task": "romanized_language_identification",
+  "training_dataset": {
+    "archive_sha256": "4ae7919f18cb34ab1b86b9b57ecbf9cccc86e587027802df11ae4ad21d041e6e",
+    "machine_generated_romanized_data": true,
+    "name": "AI4Bharat IndicLID Roman Script Training Data v1.0",
+    "release_url": "https://github.com/AI4Bharat/IndicLID/releases/download/v1.0/roman_script_train_valid_data.zip",
+    "train_rows": 2231453,
+    "train_rows_by_label": {
+      "Assamese": 100000,
+      "Bangla": 100000,
+      "Bodo": 108239,
+      "English": 100000,
+      "Gujarati": 100000,
+      "Hindi": 100000,
+      "Kannada": 100000,
+      "Kashmiri": 100000,
+      "Konkani": 100000,
+      "Maithili": 100277,
+      "Malayalam": 100000,
+      "Manipuri_Mei": 100000,
+      "Marathi": 100000,
+      "Nepali": 115520,
+      "Oriya": 100000,
+      "Other": 100000,
+      "Punjabi": 100000,
+      "Sanskrit": 102315,
+      "Sindhi": 100000,
+      "Tamil": 100000,
+      "Telugu": 100000,
+      "Urdu": 105102
+    },
+    "validation_rows": 21644,
+    "validation_rows_by_label": {
+      "Assamese": 1000,
+      "Bangla": 1000,
+      "Bodo": 1000,
+      "English": 1000,
+      "Gujarati": 1000,
+      "Hindi": 1000,
+      "Kannada": 1000,
+      "Kashmiri": 644,
+      "Konkani": 1000,
+      "Maithili": 1000,
+      "Malayalam": 1000,
+      "Manipuri_Mei": 1000,
+      "Marathi": 1000,
+      "Nepali": 1000,
+      "Oriya": 1000,
+      "Other": 1000,
+      "Punjabi": 1000,
+      "Sanskrit": 1000,
+      "Sindhi": 1000,
+      "Tamil": 1000,
+      "Telugu": 1000,
+      "Urdu": 1000
+    }
+  }
+}

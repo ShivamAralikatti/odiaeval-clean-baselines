@@ -1,0 +1,74 @@
+{
+  "created_at_utc": "2026-08-26T14:11:45.663682+00:00",
+  "environment": {
+    "datasets": "5.0.1",
+    "device": "cuda",
+    "python": "3.12.3",
+    "scikit_learn": "1.7.1",
+    "torch": "2.13.0+cu130",
+    "transformers": "4.57.6"
+  },
+  "held_out_test": {
+    "file": "forward/test/xnli_or.json",
+    "language": "Odia",
+    "name": "Divyanshu/indicxnli",
+    "revision": "7092c27872e919f31d0496fb8b9c47bd2cba3f6c",
+    "rows": 5010
+  },
+  "hyperparameters": {
+    "effective_batch_size_per_process": 32,
+    "epochs": 5,
+    "gradient_accumulation_steps": 1,
+    "learning_rate": 3e-05,
+    "per_device_train_batch_size": 32,
+    "seed": 42,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01
+  },
+  "metrics": {
+    "test": {
+      "epoch": 5.0,
+      "test_accuracy": 0.7660678642714571,
+      "test_loss": 0.5672495365142822,
+      "test_macro_f1": 0.7670073041174605,
+      "test_runtime": 1.0759,
+      "test_samples_per_second": 4656.604,
+      "test_steps_per_second": 145.926
+    },
+    "train": {
+      "epoch": 5.0,
+      "total_flos": 8.85506655405534e+16,
+      "train_loss": 0.5127495000384156,
+      "train_runtime": 3566.5034,
+      "train_samples_per_second": 550.542,
+      "train_steps_per_second": 17.205
+    },
+    "validation": {
+      "epoch": 5.0,
+      "validation_accuracy": 0.7642570281124498,
+      "validation_loss": 0.5785841941833496,
+      "validation_macro_f1": 0.7652088262967424,
+      "validation_runtime": 0.5315,
+      "validation_samples_per_second": 4684.418,
+      "validation_steps_per_second": 146.741
+    }
+  },
+  "model": {
+    "max_length": 128,
+    "name": "ai4bharat/IndicBERTv2-MLM-only",
+    "revision": "8598f13fe52443bc3fc054fcd665944560145b5c"
+  },
+  "saved_model": "baselines/odia_supervised/checkpoints/xnli/best_model",
+  "status": "completed",
+  "supervision_language": "Odia",
+  "task": "xnli",
+  "training_dataset": {
+    "name": "Divyanshu/indicxnli",
+    "revision": "7092c27872e919f31d0496fb8b9c47bd2cba3f6c",
+    "train_file": "forward/train/xnli_or.json",
+    "train_rows": 392702,
+    "validation_file": "forward/dev/xnli_or.json",
+    "validation_rows": 2490
+  },
+  "training_kind": "odia_supervised_fine_tuning_from_base_pretrained_checkpoint"
+}
