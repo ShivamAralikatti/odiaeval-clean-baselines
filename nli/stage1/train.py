@@ -11,6 +11,8 @@ Usage:
 """
 
 import argparse
+import json
+from pathlib import Path
 import numpy as np
 import torch
 from datasets import load_dataset
@@ -34,6 +36,7 @@ def parse_args():
     parser.add_argument("--num_workers", type=int, default=8, help="Dataloader CPU worker processes for prefetching")
     parser.add_argument("--learning_rate", type=float, default=2e-5, help="Learning rate")
     parser.add_argument("--output_dir", type=str, default="./results/indicbertv2_odia", help="Output directory")
+    parser.add_argument("--result_file", type=str, default="./results/stage1.json", help="Machine-readable result JSON")
     return parser.parse_args()
 
 
@@ -186,6 +189,31 @@ def main():
     trainer.save_model(final_model_path)
     tokenizer.save_pretrained(final_model_path)
     print(f"\nFinal model saved to: {final_model_path}")
+
+    result = {
+        "status": "completed",
+        "task": "nli",
+        "stage": 1,
+        "model": MODEL_NAME,
+        "dataset": "Divyanshu/indicxnli (Odia parquet conversion)",
+        "rows": {name: len(dataset[name]) for name in ("train", "validation", "test")},
+        "settings": {
+            "epochs": 1 if args.trial else args.epochs,
+            "learning_rate": args.learning_rate,
+            "train_batch_size": args.batch_size,
+            "eval_batch_size": args.eval_batch_size,
+            "gradient_accumulation_steps": args.grad_accum,
+            "max_length": 256,
+            "warmup_steps": 100,
+            "weight_decay": 0.01,
+        },
+        "validation_metrics": val_res,
+        "test_metrics": test_res,
+    }
+    result_path = Path(args.result_file)
+    result_path.parent.mkdir(parents=True, exist_ok=True)
+    result_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    print(f"Result JSON saved to: {result_path}")
 
 
 if __name__ == "__main__":

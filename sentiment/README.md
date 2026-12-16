@@ -1,6 +1,6 @@
 # Sentiment — selected Group 1 pipeline
 
-Run from this directory. Stage 1 downloads and filters IndiSentiment140, removes exact duplicates before the 80/10/10 split, trains seeds 42 and 43, and ensembles probabilities. Stage 2 requires the two saved Stage 1 checkpoints and the locked 255-row native test file. Stage 3 starts from fresh IndicBERTv2 weights and uses the native training pool only.
+Stage 1 downloads IndiSentiment140, filters Odia-script rows, removes exact duplicates before splitting, creates one seed-42 stratified 80/10/10 split, trains seeds 42 and 43 with identical data, and averages their probabilities on the held-out test set.
 
 ```bash
 python stage1_train.py
@@ -8,4 +8,6 @@ python stage2_evaluate_native.py --help
 python stage3/train_native.py --help
 ```
 
-Reference results are in `results/`. Raw data and checkpoints are ignored.
+Stage 1 uses IndicBERTv2-MLM-only, 5 epochs, LR `3e-5`, train/evaluation batches 32/64, max length 128, weight decay `0.01`, a 10% warmup, evaluation every 500 steps, and validation macro-F1 checkpoint selection. It writes a text report and machine-readable JSON under the ignored `results/` directory, plus separately saved seed checkpoints.
+
+Stage 2 requires those frozen Stage 1 checkpoints and the locked native test file. Stage 3 starts from fresh IndicBERTv2 weights and uses only the native training pool.

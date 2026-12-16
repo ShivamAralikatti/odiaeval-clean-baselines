@@ -1,12 +1,18 @@
 # Hate speech — selected Group 6 pipeline
 
-Stages 1–2:
+Stage 1 first builds the reproducible weak-labelled Odia benchmark, then fine-tunes IndicBERTv2-MLM-only. Set `ODIAEVAL_ROOT` to a writable work directory; do not use `run_all.sh` when only Stage 1 is required because that script continues into native evaluation.
 
 ```bash
-./run_all.sh
+export ODIAEVAL_ROOT="$PWD/work"
+python src/build_dataset.py
+python src/finetune.py
 ```
 
-Stage 3 uses the Task 1 recipe and maps the three native annotation labels into the binary benchmark target:
+Dataset construction uses the IndicAlign `Toxic_Matrix`, `HHRLHF_T`, and `Dolly_T` configurations. A pinned English RoBERTa teacher supplies weak binary labels; only high-confidence `HATE` and `NON_HATE` rows survive. Deduplication groups are kept intact in the seed-42 80/10/10 split and the classes are balanced.
+
+Fine-tuning uses seed 42, 5 epochs, LR `2e-5`, train/evaluation batches 32/128, max length 256, weight decay `0.01`, 10% warmup, and validation macro-F1 checkpoint selection. Fresh metrics are written to `$ODIAEVAL_ROOT/artifacts/train_results.json`.
+
+Stage 2 applies that frozen Stage 1 model to native data. Stage 3 starts again from the pretrained base and maps the three native annotation labels into the binary benchmark target:
 
 - `hateful` → `HATE`
 - `offensive`, `neither` → `NON_HATE`
@@ -17,5 +23,3 @@ NV3_SEED=42 python nv3_task1_recipe.py
 NV3_SEED=43 python nv3_task1_recipe.py
 NV3_SEED=44 python nv3_task1_recipe.py
 ```
-
-Set `ODIAEVAL_ROOT` to a local work directory containing the expected raw/native input files. Reference outputs are under `results/`.

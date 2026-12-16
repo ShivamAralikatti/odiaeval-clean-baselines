@@ -6,12 +6,15 @@ data/
 **/data/
 **/work/
 **/out/
+**/output/
+**/results/
+**/artifacts/
 **/checkpoints/
 **/best_model/
+**/odia_sentiment_checkpoints/
 *.bin
 *.pt
 *.safetensors
 *.parquet
 *.jsonl
 *.csv
-!sentiment/results/*.csv

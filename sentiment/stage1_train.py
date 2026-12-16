@@ -258,9 +258,11 @@ for i in wrong_idx:
     print(line, flush=True)
 
 # =====================================================================
-# STEP 9 -- Write a single morning-readable report file
+# STEP 9 -- Write fresh human- and machine-readable result records
 # =====================================================================
-report_path = os.path.join(os.getcwd(), "final_report.txt")
+result_dir = os.path.join(os.getcwd(), "results")
+os.makedirs(result_dir, exist_ok=True)
+report_path = os.path.join(result_dir, "stage1.txt")
 with open(report_path, "w", encoding="utf-8") as f:
     f.write("ODIA SENTIMENT -- OVERNIGHT RUN REPORT\n")
     f.write("=" * 50 + "\n\n")
@@ -276,7 +278,45 @@ with open(report_path, "w", encoding="utf-8") as f:
     f.write("Sample misclassified examples:\n")
     f.write("\n".join(misclassified_lines) + "\n")
 
+result_record = {
+    "status": "completed",
+    "task": "sentiment",
+    "stage": 1,
+    "model": MODEL_NAME,
+    "dataset": "saurabh1003/IndiSentiment140",
+    "rows": {
+        "odia_before_dedup": len(odia_ds),
+        "duplicates_removed": int(dupes_removed),
+        "train": len(train_df),
+        "validation": len(val_df),
+        "test": len(test_df),
+    },
+    "settings": {
+        "split_seed": SPLIT_SEED,
+        "training_seeds": SEEDS,
+        "epochs": 5,
+        "learning_rate": 3e-5,
+        "train_batch_size": 32,
+        "eval_batch_size": 64,
+        "max_length": MAX_LEN,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "eval_steps": 500,
+    },
+    "metrics": {
+        "per_seed_test_accuracy": dict(zip(map(str, SEEDS), map(float, seed_test_accs))),
+        "ensemble_accuracy": float(ensemble_acc),
+        "ensemble_macro_f1": float(ensemble_f1),
+        "confusion_matrix": cm.tolist(),
+    },
+}
+json_path = os.path.join(result_dir, "stage1.json")
+with open(json_path, "w", encoding="utf-8") as f:
+    json.dump(result_record, f, ensure_ascii=False, indent=2)
+    f.write("\n")
+
 print(f"\nFull report written to {report_path}", flush=True)
+print(f"Machine-readable result written to {json_path}", flush=True)
 print("DONE.", flush=True)
 
 # -----------------------------------------------------------------
