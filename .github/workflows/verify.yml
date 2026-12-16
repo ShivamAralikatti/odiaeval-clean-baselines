@@ -1,11 +1,11 @@
-name: Verify clean baselines
+name: Verify selected pipelines
 
 on:
   push:
   pull_request:
 
 jobs:
-  static-contracts:
+  contracts:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -1,0 +1,10 @@
+{
+  "selection_rule": "best complete reproducible three-stage pipeline; comparable settings and fixed test boundaries take precedence over an isolated higher score",
+  "objectives": {
+    "sentiment": {"group": 1, "repository": "AsmitaChhabra/odia-sentiment-indicbert", "commit": "148feeebc5c84c6d466d48f42e78f2a03691ef96"},
+    "ner": {"group": 2, "repository": "chahat0311/odia-NER", "commit": "c83cb308fe5048d814d6a14f1437548d1b4a964c"},
+    "nli": {"group": 3, "repository": "poorvithdevang861/nlp-project", "commit": "1214c465c7e88e3dd554712e7998beb390b2a7a5"},
+    "romanized_lid": {"group": 4, "repository": "sofasylph/odia-LI", "commit": "7a667dd61a0fdbeec60f055bd04cc55dff24af89"},
+    "hate_speech": {"group": 6, "repository": "shanaysheth/odiaeval-group6", "commit": "4a7ba5c4ab44c9199368d1030fea293d71a46edb"}
+  }
+}

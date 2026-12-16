@@ -1,0 +1,6 @@
+{
+  "source_commit": "1214c465c7e88e3dd554712e7998beb390b2a7a5",
+  "stage1": {"test_rows": 5010, "accuracy": 0.769061876247505, "macro_f1": 0.7695086234967049},
+  "stage2": {"test_rows": 264, "accuracy": 0.8712, "macro_f1": 0.8710},
+  "stage3": {"train_rows": 696, "validation_rows": 174, "test_rows": 264, "accuracy": 0.3446969696969697, "macro_f1": 0.20924090154859387}
+}

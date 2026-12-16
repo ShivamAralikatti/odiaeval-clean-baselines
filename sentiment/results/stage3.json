@@ -1,0 +1,291 @@
+{
+  "group": "Group 1",
+  "task": "Binary sentiment classification (positive/negative) of native Odia YouTube comments",
+  "model": "ai4bharat/IndicBERTv2-MLM-only",
+  "train_file": "/mnt/ssd/nlp/Group1/native_odia_sentiment_experiment/data/01_sentiment_groups_1_8_train.jsonl",
+  "test_file": "/mnt/ssd/nlp/Group1/native_odia_sentiment_experiment/data/01_sentiment_groups_1_8_test.jsonl",
+  "settings": {
+    "seeds": [
+      42,
+      43
+    ],
+    "split_seed": 42,
+    "val_size": 0.1,
+    "lr": 3e-05,
+    "batch_size": 32,
+    "epochs": 5,
+    "patience": 5,
+    "max_len": 128,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "warmup_steps": 0.1,
+    "fp16": true,
+    "model_selection": "best epoch by validation macro-F1",
+    "evaluation": "per epoch (Task 1: every 500 steps; impossible with ~25 steps/epoch)",
+    "optimizer": "Trainer default AdamW",
+    "split": "plain stratified (as Task 1)",
+    "preprocessing": {
+      "raw_pool": 887,
+      "dropped_odia_filter": 6,
+      "duplicates_removed": 0,
+      "after_preprocessing": 881
+    }
+  },
+  "data": {
+    "train_pool_after_preprocessing": {
+      "total": 881,
+      "positive": 470,
+      "negative": 411
+    },
+    "train": {
+      "total": 792,
+      "positive": 423,
+      "negative": 369
+    },
+    "validation": {
+      "total": 89,
+      "positive": 47,
+      "negative": 42
+    },
+    "test": {
+      "total": 255,
+      "positive": 148,
+      "negative": 107
+    },
+    "train_tokens_truncated": 0
+  },
+  "per_seed": {
+    "42": {
+      "best_epoch": 2.0,
+      "epochs_run": 5.0,
+      "best_checkpoint": "/mnt/ssd/nlp/Group1/native_odia_task3_redo/checkpoints/native_seed_42/checkpoint-50",
+      "val": {
+        "accuracy": 0.8426966292134831,
+        "macro_f1": 0.8425176946410515,
+        "weighted_f1": 0.8428159189284375,
+        "per_class": {
+          "negative": {
+            "precision": 0.8181818181818182,
+            "recall": 0.8571428571428571,
+            "f1": 0.8372093023255814,
+            "support": 42
+          },
+          "positive": {
+            "precision": 0.8666666666666667,
+            "recall": 0.8297872340425532,
+            "f1": 0.8478260869565217,
+            "support": 47
+          }
+        },
+        "confusion_matrix": [
+          [
+            36,
+            6
+          ],
+          [
+            8,
+            39
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.9019607843137255,
+        "macro_f1": 0.90018631887144,
+        "weighted_f1": 0.9023261154341959,
+        "per_class": {
+          "negative": {
+            "precision": 0.8596491228070176,
+            "recall": 0.9158878504672897,
+            "f1": 0.8868778280542986,
+            "support": 107
+          },
+          "positive": {
+            "precision": 0.9361702127659575,
+            "recall": 0.8918918918918919,
+            "f1": 0.9134948096885813,
+            "support": 148
+          }
+        },
+        "confusion_matrix": [
+          [
+            98,
+            9
+          ],
+          [
+            16,
+            132
+          ]
+        ]
+      }
+    },
+    "43": {
+      "best_epoch": 4.0,
+      "epochs_run": 5.0,
+      "best_checkpoint": "/mnt/ssd/nlp/Group1/native_odia_task3_redo/checkpoints/native_seed_43/checkpoint-100",
+      "val": {
+        "accuracy": 0.8651685393258427,
+        "macro_f1": 0.8647416413373861,
+        "weighted_f1": 0.8651685393258427,
+        "per_class": {
+          "negative": {
+            "precision": 0.8571428571428571,
+            "recall": 0.8571428571428571,
+            "f1": 0.8571428571428571,
+            "support": 42
+          },
+          "positive": {
+            "precision": 0.8723404255319149,
+            "recall": 0.8723404255319149,
+            "f1": 0.8723404255319149,
+            "support": 47
+          }
+        },
+        "confusion_matrix": [
+          [
+            36,
+            6
+          ],
+          [
+            6,
+            41
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.9294117647058824,
+        "macro_f1": 0.927142857142857,
+        "weighted_f1": 0.9292100840336135,
+        "per_class": {
+          "negative": {
+            "precision": 0.9320388349514563,
+            "recall": 0.897196261682243,
+            "f1": 0.9142857142857143,
+            "support": 107
+          },
+          "positive": {
+            "precision": 0.9276315789473685,
+            "recall": 0.9527027027027027,
+            "f1": 0.94,
+            "support": 148
+          }
+        },
+        "confusion_matrix": [
+          [
+            96,
+            11
+          ],
+          [
+            7,
+            141
+          ]
+        ]
+      }
+    }
+  },
+  "per_seed_test_mean_std": {
+    "accuracy_mean": 0.915686274509804,
+    "accuracy_std": 0.013725490196078438,
+    "macro_f1_mean": 0.9136645880071486,
+    "macro_f1_std": 0.013478269135708543
+  },
+  "ensemble": {
+    "val": {
+      "accuracy": 0.8426966292134831,
+      "macro_f1": 0.8425176946410515,
+      "weighted_f1": 0.8428159189284375,
+      "per_class": {
+        "negative": {
+          "precision": 0.8181818181818182,
+          "recall": 0.8571428571428571,
+          "f1": 0.8372093023255814,
+          "support": 42
+        },
+        "positive": {
+          "precision": 0.8666666666666667,
+          "recall": 0.8297872340425532,
+          "f1": 0.8478260869565217,
+          "support": 47
+        }
+      },
+      "confusion_matrix": [
+        [
+          36,
+          6
+        ],
+        [
+          8,
+          39
+        ]
+      ]
+    },
+    "test": {
+      "accuracy": 0.9215686274509803,
+      "macro_f1": 0.9192731416993796,
+      "weighted_f1": 0.9214618606718361,
+      "per_class": {
+        "negative": {
+          "precision": 0.9142857142857143,
+          "recall": 0.897196261682243,
+          "f1": 0.9056603773584906,
+          "support": 107
+        },
+        "positive": {
+          "precision": 0.9266666666666666,
+          "recall": 0.9391891891891891,
+          "f1": 0.9328859060402684,
+          "support": 148
+        }
+      },
+      "confusion_matrix": [
+        [
+          96,
+          11
+        ],
+        [
+          9,
+          139
+        ]
+      ]
+    }
+  },
+  "final_test": {
+    "source": "ensemble",
+    "accuracy": 0.9215686274509803,
+    "macro_f1": 0.9192731416993796,
+    "weighted_f1": 0.9214618606718361,
+    "per_class": {
+      "negative": {
+        "precision": 0.9142857142857143,
+        "recall": 0.897196261682243,
+        "f1": 0.9056603773584906,
+        "support": 107
+      },
+      "positive": {
+        "precision": 0.9266666666666666,
+        "recall": 0.9391891891891891,
+        "f1": 0.9328859060402684,
+        "support": 148
+      }
+    },
+    "confusion_matrix": [
+      [
+        96,
+        11
+      ],
+      [
+        9,
+        139
+      ]
+    ]
+  },
+  "previous_benchmark_trained_model_on_same_test": {
+    "accuracy": 0.7765,
+    "macro_f1": 0.7571
+  },
+  "started": "2026-12-05T11:31:53",
+  "finished": "2026-12-05T11:32:51",
+  "versions": {
+    "torch": "2.14.0+cu130",
+    "transformers": "5.17.0"
+  }
+}

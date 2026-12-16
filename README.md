@@ -1,111 +1,47 @@
-# OdiaEval clean reproducible baselines
+# OdiaEval selected three-stage pipelines
 
-This repository collects the strongest **verified and rerunnable** implementation for each OdiaEval task. Selection favors correct splits, pinned datasets/models, fixed held-out evaluation, and complete provenance over an isolated high score.
+This repository contains the strongest **complete and comparable** implementation selected for each OdiaEval objective after reviewing the original professor-run repository and the latest submissions from Groups 1–9.
 
-No raw dataset, native annotation, API key, or model checkpoint is committed. Public sources download automatically; trained weights and private evaluation files remain local.
+Selection was based on the whole three-stage protocol, not the largest isolated number:
 
-## Selected implementations
+1. **Stage 1 — benchmark training:** fine-tune on the assigned benchmark and evaluate its locked test split.
+2. **Stage 2 — native diagnosis:** apply the same frozen Stage 1 model to the locked Native Odia test set.
+3. **Stage 3 — native training:** start again from the original pretrained model, train only on the Native Odia training pool using the Stage 1 recipe, then evaluate once on the unchanged Native Odia test set.
 
-| Task | Selected implementation | Training data | Held-out evaluation | Verified reference result |
-|---|---|---|---|---:|
-| Sentiment | Full-size two-seed IndicBERTv2 ensemble | IndiSentiment140, machine-translated Odia; 1,216,925 / 152,116 / 152,116 | Same fixed 152,116-row test split | **80.84% accuracy / 80.84 macro-F1** |
-| Named Entity Recognition | Odia-supervised IndicBERTv2 token classifier | Naamapadam; 196,793 / 993 | Naamapadam 994-row test | **45.54 entity-F1** |
-| Natural Language Inference | Odia-supervised IndicBERTv2 sequence classifier | IndicXNLI Odia; 392,702 / 2,490 | IndicXNLI 5,010-row test | **76.61% accuracy / 76.70 macro-F1** |
-| Romanized Language ID | Official multilingual IndicLID fastText recipe | AI4Bharat Roman Script Training Data; 2,231,453 / 21,644 | Bhasha-Abhijnaanam 55,821 rows | **70.45% accuracy / 62.57 macro-F1 / 67.81 Odia F1** |
-| Hate speech | Weakly supervised Odia IndicBERTv2 binary classifier | IndicAlign Odia with a pinned English teacher; 30,179 / 3,772 | 3,773 weak-label rows plus 179 independent Odia safety rows | **90.94 macro-F1 weak test; 60.21 macro-F1 independent test** |
+## Selected pipelines and results
 
-The numbers above are reference outcomes from completed runs in the original `odiaEval` repository. Reruns can vary slightly across hardware and library builds. The JSON records under `reference_results/` preserve the exact completed-run metadata.
+| Objective | Selected source | Stage 1 | Stage 2 | Stage 3 |
+|---|---|---:|---:|---:|
+| Sentiment | Group 1 | **82.23% accuracy / 82.23 macro-F1** | **77.65% accuracy / 75.71 macro-F1** | **92.16% accuracy / 91.93 macro-F1** |
+| NER | Group 2 | **40.89 entity-F1** | **8.80 entity-F1** | **2.83 entity-F1** |
+| NLI | Group 3 | **76.91% accuracy / 76.95 macro-F1** | **87.12% accuracy / 87.10 macro-F1** | **34.47% accuracy / 20.92 macro-F1** |
+| Romanized LID | Group 4 | **96.03% accuracy / 96.39 macro-F1 / 94.23 Odia F1** after fine-tuning; 80.46% reproduction | **52.91% Odia recall** | **94.25% accuracy / 58.85 macro-F1 / 97.02 Odia F1** |
+| Hate speech | Group 6 | **90.02% accuracy / 90.02 macro-F1** | **89.17% accuracy / 51.22 macro-F1** | **99.03% accuracy / 49.76 macro-F1 / 0 hate-F1** |
 
-## Why these versions were selected
+The Stage 3 hate-speech accuracy is a majority-class failure: the model predicts `NON_HATE` for every test row. Macro-F1 and hate-class F1 are therefore the meaningful scores.
 
-- **Sentiment:** matches Group 1's full data pool, preprocessing, 80/10/10 split, two seeds, and mean-softmax ensemble, while pinning revisions and making warmup unambiguous.
-- **NER:** uses the correct Odia Naamapadam train/dev/test partitions and entity-level `seqeval` metrics. Higher results from Assamese sanity checks are not comparable.
-- **NLI:** tokenizes premise and hypothesis as a pair, trains only on the Odia training split, selects on validation, and touches the fixed test once.
-- **Romanized LID:** uses the official 22-language multilingual training data and released fastText settings. A single-language Odia classifier would not be a valid language identifier.
-- **Hate speech:** retains complete teacher, threshold, balancing, dataset-revision, and independent-test provenance. Its primary classes are `NON_HATE` and `HATE`.
+See [RESULTS.md](RESULTS.md) for row counts, gaps, caveats, and why each competing implementation was accepted or rejected. Exact source repositories and commits are recorded in [ATTRIBUTION.md](ATTRIBUTION.md), `selection_manifest.json`, and the machine-readable `results_summary.json`.
 
-See [SELECTION_NOTES.md](SELECTION_NOTES.md) for the comparison rationale and important limitations.
+## Repository layout
 
-## Setup
+Each objective directory contains only the code needed for its three stages and compact reference results:
 
-Python 3.11 and a CUDA GPU are recommended for transformer training. Romanized LID trains on CPU.
+- `sentiment/`
+- `ner/`
+- `nli/`
+- `romanized_lid/`
+- `hate_speech/`
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
+Raw datasets, private annotations, model weights, caches, and API credentials are intentionally excluded. Put local data in each task's ignored `data/` directory and follow its README.
 
-Run the lightweight local verification before training:
+## Verification
 
 ```bash
 python -m unittest discover -s tests -v
-python baselines/finetune_sentiment_group1_matched.py --self-test
-python baselines/finetune_hate_speech_odia.py --self-check
+python -m py_compile sentiment/*.py sentiment/stage3/*.py \
+  ner/stage2/*.py ner/stage3/*.py \
+  nli/stage1/*.py nli/stage2/*.py nli/stage3/*.py \
+  romanized_lid/stage3/scripts/*.py hate_speech/src/*.py
 ```
 
-## Reproduce each task
-
-### Sentiment
-
-Preparation writes the exact pinned split. Seeds 42 and 43 may run on separate GPUs; aggregate only after both finish.
-
-```bash
-python baselines/finetune_sentiment_group1_matched.py --prepare
-python baselines/finetune_sentiment_group1_matched.py --train-seed 42
-python baselines/finetune_sentiment_group1_matched.py --train-seed 43
-python baselines/finetune_sentiment_group1_matched.py --aggregate
-```
-
-Add `--native-file /absolute/path/to/native_sentiment.jsonl` only to the final command for a test-only native evaluation.
-
-### Named Entity Recognition
-
-```bash
-python baselines/finetune.py --task ner --supervision-language odia
-```
-
-The seven BIO tags are `O`, `B-PER`, `I-PER`, `B-ORG`, `I-ORG`, `B-LOC`, and `I-LOC`.
-
-### Natural Language Inference
-
-```bash
-python baselines/finetune.py --task xnli --supervision-language odia
-```
-
-Premise and hypothesis are passed separately to the tokenizer; the label is used only as the training target or evaluation reference.
-
-### Romanized Language Identification
-
-```bash
-python baselines/finetune_lid.py --mode full --recipe released
-```
-
-This trains one 22-label model. The reported Odia F1 is the `Oriya` class score within that multilingual classifier.
-
-### Hate speech
-
-```bash
-python baselines/finetune_hate_speech_odia.py
-```
-
-The teacher assigns only high-confidence binary weak labels. The independent Odia safety set is never used for training or checkpoint selection.
-
-## Output locations
-
-Generated datasets, caches, checkpoints, and predictions are ignored by Git. Result JSON files are written below `baselines/` in task-specific result directories. Keep the original JSON with every submitted score; it contains the exact revisions, row counts, seed, hyperparameters, and environment.
-
-## Native Odia evaluation
-
-Native annotations are test-only. Do not add them to training, validation, threshold selection, or checkpoint selection. The retained evaluator is:
-
-```bash
-python baselines/evaluate_native_annotations.py --help
-```
-
-Its explicit file arguments make accidental mixing harder. Hate-speech native labels are mapped for the binary model as `hateful -> HATE` and `offensive/neither -> NON_HATE`; preserve the original three-class annotation file separately.
-
-## Provenance
-
-The selected code was consolidated from the professor-run `ShivamAralikatti/odiaEval` experiments after comparison with the nine student repositories. Original authorship and dataset/model names remain documented; this repository is a cleaner execution package, not a claim that every component was newly authored here.
+These checks validate the repository structure, selected commit identities, result contracts, JSON finiteness, and Python syntax. They do not repeat GPU training.
