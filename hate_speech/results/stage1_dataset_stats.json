@@ -1,0 +1,41 @@
+{
+  "stage1": {
+    "rows_out": 138032
+  },
+  "stage2": {
+    "rows_in": 138032,
+    "rows_out": 137954,
+    "dropped": {
+      "malformed": 0,
+      "empty": 0,
+      "too_short": 0,
+      "too_long": 60,
+      "low_purity": 18
+    },
+    "duplicate_ids": 0
+  },
+  "stage3": {
+    "rows_out": 137954,
+    "seconds": 21
+  },
+  "stage4": {
+    "rows_in": 137954,
+    "hate": 21323,
+    "nonhate": 102512,
+    "discarded": 14119
+  },
+  "stage5": {
+    "rows_in": 123835,
+    "rows_out": 104066,
+    "removed": 19769
+  },
+  "stage67": {
+    "balanced_total": 37854,
+    "per_class": 18927,
+    "splits": {
+      "train": 30371,
+      "validation": 3744,
+      "test": 3739
+    }
+  }
+}

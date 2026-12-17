@@ -1,4 +1,6 @@
 import ast
+import json
+import math
 import unittest
 from pathlib import Path
 
@@ -20,14 +22,57 @@ class SelectedPipelinesTest(unittest.TestCase):
             for relative in files:
                 self.assertTrue((ROOT / objective / relative).is_file(), f"{objective}/{relative}")
 
-    def test_historical_results_are_absent(self):
+    def test_only_fresh_stage1_results_are_present(self):
+        expected = {
+            "sentiment/results/stage1.json",
+            "sentiment/results/stage1.txt",
+            "ner/results/stage1.json",
+            "nli/results/stage1.json",
+            "romanized_lid/results/stage1.json",
+            "hate_speech/results/stage1.json",
+            "hate_speech/results/stage1_dataset_stats.json",
+        }
+        actual = {
+            str(path.relative_to(ROOT))
+            for path in ROOT.rglob("*")
+            if path.is_file() and ".git" not in path.parts and "results" in path.parts
+        }
+        self.assertEqual(actual, expected)
         self.assertFalse((ROOT / "RESULTS.md").exists())
         self.assertFalse((ROOT / "results_summary.json").exists())
-        committed = [
-            path for path in ROOT.rglob("*")
-            if path.is_file() and ".git" not in path.parts and "results" in path.parts
-        ]
-        self.assertEqual(committed, [])
+
+    def test_result_json_numbers_are_finite(self):
+        def check(value, path):
+            if isinstance(value, dict):
+                for child in value.values():
+                    check(child, path)
+            elif isinstance(value, list):
+                for child in value:
+                    check(child, path)
+            elif isinstance(value, float):
+                self.assertTrue(math.isfinite(value), path)
+
+        for path in ROOT.glob("*/results/*.json"):
+            check(json.loads(path.read_text(encoding="utf-8")), path)
+
+    def test_stage1_row_contracts(self):
+        sentiment = json.loads((ROOT / "sentiment/results/stage1.json").read_text())
+        self.assertEqual(
+            {key: sentiment["rows"][key] for key in ("train", "validation", "test")},
+            {"train": 1_216_925, "validation": 152_116, "test": 152_116},
+        )
+        ner = json.loads((ROOT / "ner/results/stage1.json").read_text())
+        self.assertEqual(ner["rows"], {"train": 196_793, "validation": 993, "test": 994})
+        nli = json.loads((ROOT / "nli/results/stage1.json").read_text())
+        self.assertEqual(nli["rows"], {"train": 392_702, "validation": 2_490, "test": 5_010})
+        lid = json.loads((ROOT / "romanized_lid/results/stage1.json").read_text())
+        self.assertEqual(lid["rows"], {"train": 44_649, "valid": 5_581, "test": 5_591})
+        self.assertEqual(lid["odia_rows"], {"train": 409, "valid": 51, "test": 52})
+        hate = json.loads((ROOT / "hate_speech/results/stage1_dataset_stats.json").read_text())
+        self.assertEqual(
+            hate["stage67"]["splits"],
+            {"train": 30_371, "validation": 3_744, "test": 3_739},
+        )
 
     def test_python_sources_parse(self):
         for path in ROOT.rglob("*.py"):

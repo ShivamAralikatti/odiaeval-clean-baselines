@@ -1,0 +1,46 @@
+{
+  "status": "completed",
+  "task": "nli",
+  "stage": 1,
+  "model": "ai4bharat/IndicBERTv2-MLM-only",
+  "dataset": "Divyanshu/indicxnli (Odia parquet conversion)",
+  "rows": {
+    "train": 392702,
+    "validation": 2490,
+    "test": 5010
+  },
+  "settings": {
+    "epochs": 3,
+    "learning_rate": 2e-05,
+    "train_batch_size": 64,
+    "eval_batch_size": 64,
+    "gradient_accumulation_steps": 1,
+    "max_length": 256,
+    "warmup_steps": 100,
+    "weight_decay": 0.01
+  },
+  "validation_metrics": {
+    "eval_loss": 0.5734899640083313,
+    "eval_accuracy": 0.7682730923694779,
+    "eval_precision": 0.7701748099504357,
+    "eval_recall": 0.7682730923694779,
+    "eval_f1_weighted": 0.7687759136985742,
+    "eval_f1_macro": 0.768775913698574,
+    "eval_runtime": 1.1839,
+    "eval_samples_per_second": 2103.16,
+    "eval_steps_per_second": 32.941,
+    "epoch": 3.0
+  },
+  "test_metrics": {
+    "test_loss": 0.5645676255226135,
+    "test_accuracy": 0.7698602794411178,
+    "test_precision": 0.7721877574034725,
+    "test_recall": 0.7698602794411178,
+    "test_f1_weighted": 0.7702412185576764,
+    "test_f1_macro": 0.7702412185576764,
+    "test_runtime": 2.001,
+    "test_samples_per_second": 2503.758,
+    "test_steps_per_second": 39.48,
+    "epoch": 3.0
+  }
+}

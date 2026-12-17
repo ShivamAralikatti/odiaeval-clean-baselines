@@ -12,6 +12,8 @@ Dataset construction uses the IndicAlign `Toxic_Matrix`, `HHRLHF_T`, and `Dolly_
 
 Fine-tuning uses seed 42, 5 epochs, LR `2e-5`, train/evaluation batches 32/128, max length 256, weight decay `0.01`, 10% warmup, and validation macro-F1 checkpoint selection. Fresh metrics are written to `$ODIAEVAL_ROOT/artifacts/train_results.json`.
 
+Fresh validated records: [`results/stage1.json`](results/stage1.json) and [`results/stage1_dataset_stats.json`](results/stage1_dataset_stats.json).
+
 Stage 2 applies that frozen Stage 1 model to native data. Stage 3 starts again from the pretrained base and maps the three native annotation labels into the binary benchmark target:
 
 - `hateful` → `HATE`

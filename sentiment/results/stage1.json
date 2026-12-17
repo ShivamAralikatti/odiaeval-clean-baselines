@@ -1,0 +1,47 @@
+{
+  "status": "completed",
+  "task": "sentiment",
+  "stage": 1,
+  "model": "ai4bharat/IndicBERTv2-MLM-only",
+  "dataset": "saurabh1003/IndiSentiment140",
+  "rows": {
+    "odia_before_dedup": 1587337,
+    "duplicates_removed": 66180,
+    "train": 1216925,
+    "validation": 152116,
+    "test": 152116
+  },
+  "settings": {
+    "split_seed": 42,
+    "training_seeds": [
+      42,
+      43
+    ],
+    "epochs": 5,
+    "learning_rate": 3e-05,
+    "train_batch_size": 32,
+    "eval_batch_size": 64,
+    "max_length": 128,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "eval_steps": 500
+  },
+  "metrics": {
+    "per_seed_test_accuracy": {
+      "42": 0.8070617160587973,
+      "43": 0.8024336690420468
+    },
+    "ensemble_accuracy": 0.8083239106997292,
+    "ensemble_macro_f1": 0.808318806013812,
+    "confusion_matrix": [
+      [
+        61872,
+        14579
+      ],
+      [
+        14578,
+        61087
+      ]
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "status": "completed",
+  "task": "romanized_lid",
+  "stage": 1,
+  "dataset": "ai4bharat/Bhasha-Abhijnaanam",
+  "models": [
+    "ai4bharat/IndicLID-FTR",
+    "ai4bharat/IndicLID-BERT"
+  ],
+  "rows": {
+    "train": 44649,
+    "valid": 5581,
+    "test": 5591
+  },
+  "odia_rows": {
+    "train": 409,
+    "valid": 51,
+    "test": 52
+  },
+  "settings": {
+    "split_seed": 42,
+    "bert_epochs": 1,
+    "bert_batch_size": 32,
+    "bert_learning_rate": 2e-05,
+    "fasttext_seed": 7,
+    "fasttext_learning_rate": 0.5,
+    "ensemble_threshold": 0.7
+  },
+  "released_ftr": {
+    "accuracy": 70.69740778560039,
+    "macro_f1": 56.79796857533576,
+    "odia_f1": 62.57124762507916,
+    "odia_precision": 46.29803186504217,
+    "odia_recall": 96.484375
+  },
+  "released_bert": {
+    "accuracy": 79.98244388312642,
+    "macro_f1": 67.27913030120163,
+    "odia_f1": 71.7948717948718,
+    "odia_precision": 57.444314185228606,
+    "odia_recall": 95.703125
+  },
+  "released_ensemble_at_0.6": {
+    "accuracy": 75.24587520825496,
+    "macro_f1": 61.41362958283181,
+    "odia_f1": 67.71545827633378,
+    "escalated_pct": 12.045645903871304,
+    "threshold": 0.6
+  },
+  "released_ensemble_validation_threshold": {
+    "accuracy": 80.46377388535032,
+    "macro_f1": 67.42010120334716,
+    "odia_f1": 72.25806451612902,
+    "odia_precision": 57.50962772785623,
+    "odia_recall": 97.18004338394793,
+    "threshold": 0.95,
+    "threshold_selected_on": "validation split only; target never used",
+    "evaluated_on": "50240 rows excluding validation"
+  },
+  "finetuned_ftr": {
+    "accuracy": 95.77893042389555,
+    "macro_f1": 95.74075501509756,
+    "odia_f1": 98.0392156862745,
+    "odia_precision": 100.0,
+    "odia_recall": 96.15384615384616
+  },
+  "finetuned_ensemble": {
+    "accuracy": 96.24396351278841,
+    "macro_f1": 96.25372392738055,
+    "odia_f1": 95.14563106796116,
+    "odia_precision": 96.07843137254902,
+    "odia_recall": 94.23076923076923,
+    "threshold": 0.7
+  }
+}

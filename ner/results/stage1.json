@@ -1,0 +1,34 @@
+{
+  "source": "Group 2 selected efficient-pick recipe",
+  "model": {
+    "name": "ai4bharat/IndicBERTv2-MLM-only",
+    "revision": "8598f13fe52443bc3fc054fcd665944560145b5c"
+  },
+  "dataset": {
+    "name": "ai4bharat/naamapadam",
+    "revision": "9d4f21ac57d11ed4f9ea64854fdc9f5618e61acc"
+  },
+  "rows": {
+    "train": 196793,
+    "validation": 993,
+    "test": 994
+  },
+  "settings": {
+    "seed": 42,
+    "epochs": 10,
+    "learning_rate": 2e-05,
+    "train_batch_size": 32,
+    "eval_batch_size": 64,
+    "max_length": 128
+  },
+  "metrics": {
+    "test_loss": 0.36363956332206726,
+    "test_precision": 0.43883984867591425,
+    "test_recall": 0.3762162162162162,
+    "test_f1": 0.40512223515715945,
+    "test_runtime": 0.2731,
+    "test_samples_per_second": 3639.154,
+    "test_steps_per_second": 58.578,
+    "epoch": 10.0
+  }
+}

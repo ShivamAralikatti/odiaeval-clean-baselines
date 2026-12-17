@@ -12,4 +12,6 @@ python convert_native.py --help
 
 The Stage 1 recipe is seed 42, 10 epochs, LR `2e-5`, train/evaluation batches 32/64, max length 128, and best-validation entity-F1 checkpoint selection. The model and a machine-readable test result are written under the ignored `stage1/output/` directory.
 
+Fresh validated record copied from that output: [`results/stage1.json`](results/stage1.json).
+
 Stage 2 converts browser UTF-16 character spans to flat word-level BIO and evaluates the frozen Stage 1 model. Stage 3 uses the same converter and settings on native data. Use entity-level F1 as the headline metric; token accuracy is not comparable.
