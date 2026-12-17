@@ -24,11 +24,16 @@ class SelectedPipelinesTest(unittest.TestCase):
 
     def test_only_fresh_stage1_results_are_present(self):
         expected = {
+            "sentiment/results/README.md",
             "sentiment/results/stage1.json",
             "sentiment/results/stage1.txt",
+            "ner/results/README.md",
             "ner/results/stage1.json",
+            "nli/results/README.md",
             "nli/results/stage1.json",
+            "romanized_lid/results/README.md",
             "romanized_lid/results/stage1.json",
+            "hate_speech/results/README.md",
             "hate_speech/results/stage1.json",
             "hate_speech/results/stage1_dataset_stats.json",
         }
