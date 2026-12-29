@@ -1,0 +1,32 @@
+{
+  "01_sentiment_groups_1_8.jsonl": {
+    "train_pool": [
+      914,
+      "10c57fcaf860f6941b870546df3eb91feeaa0e753d241aff37feff28f16edc74"
+    ],
+    "test": [
+      234,
+      "552e97e77040d8a769a1865e5bc6559f9f1eceb4cc90c52f964376f6c88fb2ed"
+    ]
+  },
+  "02_ner_groups_2_5.jsonl": {
+    "train_pool": [
+      2344,
+      "69e4cdb5b2c2ca7c7eee86ed2b9918bff8a27e90facfd1054f1f126eeca70429"
+    ],
+    "test": [
+      586,
+      "c98c63dc267bd98651fb8731c679e0df11707d99bbff62659d097ff1b5f237e4"
+    ]
+  },
+  "03_nli_groups_3_9_updated.jsonl": {
+    "train_pool": [
+      1017,
+      "58a7198db03efbf052384989675c6afdc9e842f7bb4302e27e14a760491e6c8f"
+    ],
+    "test": [
+      255,
+      "894fb0085d4979467ead57828912545390483a6a05b1f8a7b062ab6ea60d6443"
+    ]
+  }
+}

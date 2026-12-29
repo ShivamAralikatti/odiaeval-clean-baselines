@@ -1,6 +1,6 @@
 # OdiaEval selected training pipelines
 
-This repository is a clean execution package for the strongest complete implementation selected for each OdiaEval objective. Historical copied scores, model weights, caches, and private annotations are deliberately excluded. The committed Stage 1 records below were generated afresh from this repository.
+This repository contains the sentiment, NER and NLI pipelines and their results. The [labeled Native Odia train pool](native/data/train_pool/) and [locked test set](native/data/test/) are public. Use the training pool for training and validation only. The test labels are available for scoring, not model selection.
 
 The shared protocol is:
 

@@ -4,7 +4,15 @@ These are the shared server scripts used for the reported runs, formatted with p
 
 ## Inputs and split
 
-Use the private locked JSONL files matching [lock.json](lock.json), which lists row counts and SHA-256 hashes. Alternatively, from the repository root, recreate them with the original ordered December 29 audited binary-sentiment/NER/NLI train files and previous test files in separate directories. Use a fresh directory and compare the manifest before proceeding.
+The [training pool](data/train_pool/) and [locked test](data/test/) are included. The [public manifest](data/lock.json) records counts and SHA-256 hashes. Reviewer names, annotator IDs, notes, timestamps, group metadata, URLs and source IDs are excluded. NLI IDs are hashed because the original suffix encoded the answer. Group by premise. Text, labels, spans and order are unchanged. Locked means fixed membership, not hidden labels.
+
+| Task | Training pool (includes validation) | Locked test |
+|---|---:|---:|
+| Binary sentiment | 914 | 234 |
+| NER | 2,344 | 586 |
+| NLI | 1,017 | 255 |
+
+Skip this optional step for normal runs. To audit the original private split, use the ordered December 29 combined training files and previous test files, then compare against the original [private-file hashes](lock.json). Use a fresh directory.
 
 ```bash
 mkdir native-split
@@ -20,13 +28,13 @@ Use the server environment (PyTorch 2.9.0 CUDA, Transformers 5.3.0, Accelerate, 
 
 ```bash
 mkdir work-stage2 work-stage3
-cp native/lock.json work-stage2/
-cp native/lock.json work-stage3/
-ln -s ../native-split/test work-stage2/test
-ln -s ../native-split/train_pool work-stage3/train_pool
+cp native/data/lock.json work-stage2/
+cp native/data/lock.json work-stage3/
+ln -s ../native/data/test work-stage2/test
+ln -s ../native/data/train_pool work-stage3/train_pool
 (cd work-stage2 && python ../native/evaluate.py)
 (cd work-stage3 && CUDA_VISIBLE_DEVICES=0 python ../native/fit.py sentiment nli ner)
-ln -s ../native-split/test work-stage3/test
+ln -s ../native/data/test work-stage3/test
 (cd work-stage3 && python ../native/score.py && python ../native/verify.py)
 ```
 
@@ -38,4 +46,4 @@ Keep assertions enabled. Verification checks test order and gold agreement acros
 | NER | 2,109 / 235 / 586 | Stratified by entity presence. 10 epochs, batch 32, LR 2e-5. Best validation F1 at epoch 7. |
 | NLI | 813 / 204 / 255 | Split by premise, 271 / 68 / 85 premises. 3 epochs, batch 64, LR 2e-5. |
 
-Sentiment and NLI used final weights because the 500-step evaluation interval exceeded both runs (130 and 39 steps). NLI never completed its 100-step warmup. No test-based tuning. The lock, aggregate metrics and code are published; annotations, row IDs, individual predictions and weights stay private.
+Sentiment and NLI used final weights because the 500-step evaluation interval exceeded both runs (130 and 39 steps). NLI never completed its 100-step warmup. No test-based tuning. Reviewer metadata, quarantined rows, individual predictions and weights are not included.
