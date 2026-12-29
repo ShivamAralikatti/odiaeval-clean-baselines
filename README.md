@@ -10,6 +10,19 @@ The shared protocol is:
 
 This cleanup starts a new result lineage: a metric is committed only after a fresh server run finishes and passes row-count, split, and finite-value checks.
 
+## Native Odia splits and dataset files
+
+The train and validation counts below are the rows used in Stage 3. Each **Train pool** file contains both splits. Stages 2 and 3 use the same **Locked test** file.
+
+| Task | Train | Validation | Locked test | Labeled JSONL files |
+|---|---:|---:|---:|---|
+| Binary sentiment | 816 | 91 | 234 | [Train pool](native/data/train_pool/01_sentiment_groups_1_8.jsonl) · [Locked test](native/data/test/01_sentiment_groups_1_8.jsonl) |
+| NER | 2,109 | 235 | 586 | [Train pool](native/data/train_pool/02_ner_groups_2_5.jsonl) · [Locked test](native/data/test/02_ner_groups_2_5.jsonl) |
+| NLI | 813 | 204 | 255 | [Train pool](native/data/train_pool/03_nli_groups_3_9_updated.jsonl) · [Locked test](native/data/test/03_nli_groups_3_9_updated.jsonl) |
+| **Total** | **3,738** | **530** | **1,075** | |
+
+Sentiment includes only positive and negative comments. The Odia-script filter excluded 7 of the 914 pool rows before splitting, leaving 907 for training and validation. NER counts sentences, not entities. NLI counts premise–hypothesis pairs; all three hypotheses for a premise stay together. See the [split instructions](native/README.md) and [file counts and hashes](native/data/lock.json).
+
 ## Results across all three stages
 
 Only Stages 2 and 3 use the same test examples. Stage 1 uses each task's benchmark test. The change column shows percentage points calculated before rounding.
