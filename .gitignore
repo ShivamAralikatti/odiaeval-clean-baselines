@@ -18,3 +18,7 @@ data/
 *.parquet
 *.jsonl
 *.csv
+/work-stage2/
+/work-stage3/
+/native-split/
+/ner/stage1/output/

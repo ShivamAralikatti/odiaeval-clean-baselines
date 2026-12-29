@@ -10,6 +10,22 @@ The shared protocol is:
 
 This cleanup starts a new result lineage: a metric is committed only after a fresh server run finishes and passes row-count, split, and finite-value checks.
 
+## Results across all three stages
+
+Only Stages 2 and 3 use the same test examples. Stage 1 uses each task's benchmark test. The change column shows percentage points calculated before rounding.
+
+| Task | Metric | Stage 1: Benchmark | Stage 2: Native test | Stage 3: Native test | Stage 3 − Stage 2 |
+|---|---|---:|---:|---:|---:|
+| Sentiment | Accuracy | 80.83% | 77.35% | **91.03%** | +13.68 pp |
+| Sentiment | Macro-F1 | 80.83% | 76.70% | **90.94%** | +14.23 pp |
+| NER | Entity F1 | 40.51% | 8.75% | **44.44%** | +35.69 pp |
+| NLI | Accuracy | 76.99% | **87.45%** | 33.73% | −53.73 pp |
+| NLI | Macro-F1 | 77.02% | **87.41%** | 21.34% | −66.07 pp |
+
+The native test contains 234 binary sentiment comments, 586 NER sentences and 255 NLI pairs. Stage 3 NLI predicted entailment 232 times and never predicted contradiction. Its 39 updates all fell within the 100-step warmup. This is the matched-settings result, not a tuned run.
+
+[Run Stages 2 and 3](native/README.md) · [Comparison CSV](native/comparison.csv) · [Sentiment](sentiment/results/) · [NER](ner/results/) · [NLI](nli/results/)
+
 ## Selected code sources
 
 Selection considers the full three-stage protocol, reproducibility, fixed test boundaries, and comparable settings—not the largest isolated score.

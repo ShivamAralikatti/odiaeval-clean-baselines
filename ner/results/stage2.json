@@ -1,0 +1,13 @@
+{
+  "entity_f1": 0.08753315649867376,
+  "stats": {
+    "gold_spans": 599,
+    "span_cuts_inside_word": 178,
+    "kept_spans": 570,
+    "dropped_nested_or_overlap": 29
+  },
+  "n": 586,
+  "models": [
+    "../ner/stage1/output/best_model"
+  ]
+}

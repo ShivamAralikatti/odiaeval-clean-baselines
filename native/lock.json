@@ -1,0 +1,44 @@
+{
+  "01_sentiment_groups_1_8.jsonl": {
+    "test": [
+      234,
+      "0e8c0a8335676644b80a07f99feb93217cd731380f15a6e675ff49e015b843c3"
+    ],
+    "train_pool": [
+      914,
+      "59406d74d0e07c3ce769adcc707ee2a8c732088f19c001cfe394fe7a0dfae3de"
+    ],
+    "quarantine": [
+      21,
+      "b50d2bc78f634fda637ce75a179dcd6fa2aee0593146c1b8cb65121c56ed04e6"
+    ]
+  },
+  "02_ner_groups_2_5.jsonl": {
+    "test": [
+      586,
+      "9be4de1af6a72a4788a3c50a8405a589b072cfb545bd80fcb3706fe8cab22516"
+    ],
+    "train_pool": [
+      2344,
+      "26d85f4c7570f4b916ac54753bda96f463f59061d9801b2344a7b6e6121cb955"
+    ],
+    "quarantine": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ]
+  },
+  "03_nli_groups_3_9_updated.jsonl": {
+    "test": [
+      255,
+      "1a12b4e06a5423da9a066425d1980ea3e4c29781e25c89d93fa6fd0f831ebcd4"
+    ],
+    "train_pool": [
+      1017,
+      "a6b68f758eba485797635facb96b616c1f0d1e6833817bfc963feadaa0973e14"
+    ],
+    "quarantine": [
+      9,
+      "b224e54093731af32f16a2aad6ee9b6cc4ad62beea95398cf7095715336e4768"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "accuracy": 0.7735042735042735,
+  "macro_f1": 0.767032967032967,
+  "labels": [
+    "negative",
+    "positive"
+  ],
+  "confusion": [
+    [
+      71,
+      36
+    ],
+    [
+      17,
+      110
+    ]
+  ],
+  "n": 234,
+  "models": [
+    "../sentiment/odia_sentiment_checkpoints/seed_42/best_model_final",
+    "../sentiment/odia_sentiment_checkpoints/seed_43/best_model_final"
+  ]
+}

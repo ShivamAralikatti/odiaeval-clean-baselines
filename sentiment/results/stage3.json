@@ -1,0 +1,23 @@
+{
+  "accuracy": 0.9102564102564102,
+  "macro_f1": 0.9093809356962399,
+  "labels": [
+    "negative",
+    "positive"
+  ],
+  "confusion": [
+    [
+      95,
+      12
+    ],
+    [
+      9,
+      118
+    ]
+  ],
+  "n": 234,
+  "models": [
+    "sentiment42/final",
+    "sentiment43/final"
+  ]
+}

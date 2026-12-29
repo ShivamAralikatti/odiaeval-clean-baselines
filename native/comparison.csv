@@ -1,0 +1,6 @@
+Task,Metric,Stage 1 (%),Stage 2 (%),Stage 3 (%),Stage 3 minus 2 (pp),Native test
+sentiment,accuracy,80.83,77.35,91.03,13.68,234
+sentiment,macro_f1,80.83,76.7,90.94,14.23,234
+ner,entity_f1,40.51,8.75,44.44,35.69,586
+nli,accuracy,76.99,87.45,33.73,-53.73,255
+nli,macro_f1,77.02,87.41,21.34,-66.07,255

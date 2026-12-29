@@ -1,0 +1,30 @@
+{
+  "accuracy": 0.8745098039215686,
+  "macro_f1": 0.8741406681119298,
+  "labels": [
+    "entailment",
+    "neutral",
+    "contradiction"
+  ],
+  "confusion": [
+    [
+      70,
+      10,
+      5
+    ],
+    [
+      4,
+      80,
+      1
+    ],
+    [
+      8,
+      4,
+      73
+    ]
+  ],
+  "n": 255,
+  "models": [
+    "../nli/results/indicbertv2_odia/final_model"
+  ]
+}

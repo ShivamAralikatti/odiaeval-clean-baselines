@@ -20,7 +20,7 @@ class SelectedPipelinesTest(unittest.TestCase):
             for relative in files:
                 self.assertTrue((ROOT / objective / relative).is_file(), f"{objective}/{relative}")
 
-    def test_only_fresh_stage1_results_are_present(self):
+    def test_reviewed_results_are_present(self):
         expected = {
             "sentiment/results/README.md",
             "sentiment/results/stage1.json",
@@ -30,6 +30,9 @@ class SelectedPipelinesTest(unittest.TestCase):
             "nli/results/README.md",
             "nli/results/stage1.json",
         }
+        for task in ("sentiment", "ner", "nli"):
+            for stage in (2, 3):
+                expected.add(f"{task}/results/stage{stage}.json")
         actual = {
             str(path.relative_to(ROOT))
             for path in ROOT.rglob("*")
@@ -63,6 +66,24 @@ class SelectedPipelinesTest(unittest.TestCase):
         self.assertEqual(ner["rows"], {"train": 196_793, "validation": 993, "test": 994})
         nli = json.loads((ROOT / "nli/results/stage1.json").read_text())
         self.assertEqual(nli["rows"], {"train": 392_702, "validation": 2_490, "test": 5_010})
+
+    def test_native_lock_and_comparison(self):
+        import csv
+        lock = json.loads((ROOT / "native/lock.json").read_text())
+        with (ROOT / "native/comparison.csv").open() as f:
+            rows = list(csv.reader(f))[1:]
+        self.assertEqual(len(rows), 5)
+        for task, metric, first, second, third, change, count in rows:
+            a, b, c = [json.loads((ROOT / task / "results" / f"stage{i}.json").read_text())
+                       for i in (1, 2, 3)]
+            prefix = {"sentiment": "01", "ner": "02", "nli": "03"}[task]
+            n = next(v["test"][0] for k, v in lock.items() if k.startswith(prefix))
+            self.assertEqual((b["n"], c["n"], int(count)), (n, n, n))
+            key = {"sentiment": "ensemble_" + metric, "ner": "test_f1",
+                   "nli": "test_accuracy" if metric == "accuracy" else "test_f1_macro"}[task]
+            score = a.get("metrics", a.get("test_metrics"))[key]
+            self.assertEqual([float(x) for x in (first, second, third, change)],
+                             [round(x * 100, 2) for x in (score, b[metric], c[metric], c[metric]-b[metric])])
 
     def test_python_sources_parse(self):
         for path in ROOT.rglob("*.py"):

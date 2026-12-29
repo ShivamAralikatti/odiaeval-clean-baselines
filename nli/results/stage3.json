@@ -1,0 +1,30 @@
+{
+  "accuracy": 0.33725490196078434,
+  "macro_f1": 0.21342057093897263,
+  "labels": [
+    "entailment",
+    "neutral",
+    "contradiction"
+  ],
+  "confusion": [
+    [
+      78,
+      7,
+      0
+    ],
+    [
+      77,
+      8,
+      0
+    ],
+    [
+      77,
+      8,
+      0
+    ]
+  ],
+  "n": 255,
+  "models": [
+    "nli42/final"
+  ]
+}
