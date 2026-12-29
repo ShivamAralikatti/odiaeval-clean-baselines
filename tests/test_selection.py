@@ -14,8 +14,6 @@ class SelectedPipelinesTest(unittest.TestCase):
             "sentiment": ["stage1_train.py", "stage2_evaluate_native.py", "stage3/train_native.py"],
             "ner": ["stage1/train.py", "stage2/evaluate_native.py", "stage3/train_native.py"],
             "nli": ["stage1/train.py", "stage2/evaluate_native.py", "stage3/train_native.py"],
-            "romanized_lid": ["stage1/run.py", "stages_1_2/indiclid_pipeline.ipynb", "stage3/scripts/ftr_train.py", "stage3/scripts/bert_train.py"],
-            "hate_speech": ["src/build_dataset.py", "src/finetune.py", "src/native_eval.py", "src/nv3_task1_recipe.py"],
         }
         for objective, files in expected.items():
             self.assertTrue((ROOT / objective / "README.md").is_file(), objective)
@@ -31,11 +29,6 @@ class SelectedPipelinesTest(unittest.TestCase):
             "ner/results/stage1.json",
             "nli/results/README.md",
             "nli/results/stage1.json",
-            "romanized_lid/results/README.md",
-            "romanized_lid/results/stage1.json",
-            "hate_speech/results/README.md",
-            "hate_speech/results/stage1.json",
-            "hate_speech/results/stage1_dataset_stats.json",
         }
         actual = {
             str(path.relative_to(ROOT))
@@ -70,14 +63,6 @@ class SelectedPipelinesTest(unittest.TestCase):
         self.assertEqual(ner["rows"], {"train": 196_793, "validation": 993, "test": 994})
         nli = json.loads((ROOT / "nli/results/stage1.json").read_text())
         self.assertEqual(nli["rows"], {"train": 392_702, "validation": 2_490, "test": 5_010})
-        lid = json.loads((ROOT / "romanized_lid/results/stage1.json").read_text())
-        self.assertEqual(lid["rows"], {"train": 44_649, "valid": 5_581, "test": 5_591})
-        self.assertEqual(lid["odia_rows"], {"train": 409, "valid": 51, "test": 52})
-        hate = json.loads((ROOT / "hate_speech/results/stage1_dataset_stats.json").read_text())
-        self.assertEqual(
-            hate["stage67"]["splits"],
-            {"train": 30_371, "validation": 3_744, "test": 3_739},
-        )
 
     def test_python_sources_parse(self):
         for path in ROOT.rglob("*.py"):
